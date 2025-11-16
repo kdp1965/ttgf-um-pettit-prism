@@ -161,33 +161,32 @@ inputs, outputs and state transitions:
     end
 
 Chroma are compiled into PRISM programmable bitstreams via a custom fork of Yosys (see link below)
-using a configuration file describing the architecture in the TinyQV PRISM peripheral.  In addition
+using a configuration file describing the PRISM architecture.  In addition
 to bitstream generation, the Yosys PRISM backend also calculates the ctrl_reg value for 
 configuring the PRISM peripheral muxes, etc.  There are several output formats including C,
 Python and columnar list:
 
-| ST | Mux0 | Mux1 | Mux2 | Inc | JmpA | OutA | Out | CfgA | CfgB |        STEW |
-|----|------|------|------|-----|------|------|-----|------|------|-------------|
-|  0 |    8 |    0 |    0 |   0 |    1 |  100 | 001 |    a |    0 | 28800012010 |
-|  1 |    0 |    0 |    0 |   0 |    2 |  001 | 000 |    f |    0 | 3c008004000 |
-|  2 |    d |    0 |    0 |   0 |    3 |  001 | 041 |    a |    0 | 2800841601a |
-|  3 |    e |    0 |    0 |   1 |    2 |  001 | 001 |    5 |    0 | 1400801401d |
-|  4 |    0 |    0 |    9 |   0 |    5 |  001 | 000 |    f |    2 | bc00800b200 |
-|  5 |    8 |    0 |    0 |   0 |    0 |  001 | 001 |    5 |    0 | 14008010010 |
-|  6 |    0 |    0 |    0 |   0 |    0 |  001 | 000 |    f |    0 | 3c008000000 |
-|  7 |    0 |    0 |    0 |   0 |    0 |  001 | 000 |    f |    0 | 3c008000000 |
+| ST | Mux0 | Mux1 | Inc | JmpA | OutA | Out | CfgA |   STEW |
+|----|------|------|-----|------|------|-----|------|--------|
+|  0 |    0 |    0 |   0 |    1 |   08 |  08 |    e | 039082 |
+|  1 |    3 |    0 |   0 |    2 |   11 |  11 |    a | 0ea314 |
+|  2 |    3 |    0 |   0 |    0 |   12 |  12 |    a | 0ea520 |
+|  3 |    0 |    0 |   0 |    0 |   00 |  00 |    f | 03c000 |
+|  4 |    0 |    0 |   0 |    0 |   00 |  00 |    f | 03c000 |
+|  5 |    0 |    0 |   0 |    0 |   00 |  00 |    f | 03c000 |
+|  6 |    0 |    0 |   0 |    0 |   00 |  00 |    f | 03c000 |
+|  7 |    0 |    0 |   0 |    0 |   00 |  00 |    f | 03c000 |
+
 
 The table has the following fields
  - ST: the state (obvious)
  - Mux0: Selects input for LUT2 input 0 (jump decision)
  - Mux1: Selects input for LUT2 input 1
- - Mux2: Selects input for LUT1 Conditional Output
  - Inc: Set when next state looping is requested (i.e. 'else state <= ST_A')
  - JmpA: The "Jump to" state if LUT2 output is TRUE
  - OutA: Outputs during "jump to" JmpA state (LSB is PRISM out[0])
  - Out: Output during no-jump, steady-state dwelling
  - CfgA: The LUT2 4-bit lookup table values
- - CfgB: The LUT1 2-bit lookup table values
  - STEW: The complete word aggregrated in proper bit order
 
 
